@@ -7,51 +7,44 @@
 <link rel="canonical" href="https://rafgim2.github.io/DreamPitch/">
 <meta name="description" content="Identifica las notas que escuchas y pon a prueba tu oído en un juego musical con rondas de diez preguntas.">
   <style>
-    body {
-      font-family: Arial, sans-serif;
-      margin: 20px;
-      display: flex;
-      justify-content: center;
-      background-color: #f99580;
-    }
-    .frame {
-      border: 4px solid #800000; /* granate */
-      border-radius: 30px;
-      padding: 20px;
-      max-width: 600px;
-      width: 100%;
-      box-sizing: border-box;
-      background-color: #fff;
-    }
-    h1 { text-align: center; margin-bottom: 5px; }
-    .byline { text-align: center; margin-bottom: 20px; }
-    .byline a { text-decoration: none; color: #000; font-size: 0.9rem; }
-    .controls, .status, .feedback { margin-top: 20px; text-align: center; }
-    select, button { font-size: 1rem; padding: 5px 10px; margin: 0 10px; margin-top: 20px; }
-    .status span { display: inline-block; margin: 0 10px; font-size: 1.2rem; }
-    .feedback {
-      font-size: 1.5rem;
-      font-weight: bold;
-      height: 3em;
-      margin-top: 15px;
-    }
-    .feedback.correcto { color: green; }
-    .feedback.error { color: red; }
-    /* Estilos para la tabla de clasificación */
-    #leaderboard-container { margin-top: 30px; text-align: center; }
-    #leaderboard-table { width: 100%; border-collapse: collapse; }
-    #leaderboard-table th,
-    #leaderboard-table td { border: 1px solid #ccc; padding: 8px; text-align: center; }
-    #leaderboard-table th { background-color: #800000; color: #fff; position: sticky; top: 0; }
-    #leaderboard-scroll {
-      max-height: 300px;
-      overflow-y: auto;
-      margin-top: 10px;
-      border: 1px solid #ccc;
-      border-radius: 8px;
-    }
-    .current-player { background-color: #ffe58f; }
-  </style>
+:root { color-scheme: dark; --bg:#10171c; --panel:#1a2228; --raised:#223139; --ink:#f2ece0; --muted:#c2c6c3; --gold:#d8b98b; --line:#d8b98b38; --success:#62cf9a; --danger:#ff8f88; }
+*,*::before,*::after { box-sizing:border-box; }
+body { margin:0; min-height:100vh; padding:clamp(12px,4vw,48px); background:var(--bg); background-image:radial-gradient(ellipse at 50% 0%, #d8b98b18 0%, transparent 58%); color:var(--ink); font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif; display:flex; align-items:flex-start; justify-content:center; font-size:clamp(15px,1.8vw,16px); transition:background-color .2s ease; }
+h1,h2,h3 { font-family:Georgia,"Times New Roman",serif; font-weight:normal; letter-spacing:-.025em; color:var(--ink); }
+h1 { font-size:clamp(2rem,7vw,3.8rem); margin:0 0 8px; line-height:1.04; overflow-wrap:anywhere; }
+h2,h3 { font-size:clamp(1.3rem,3vw,1.7rem); margin:24px 0 14px; }
+a { color:var(--gold); text-decoration:none; text-underline-offset:3px; } a:hover { text-decoration:underline; }
+button,select { color:var(--ink); background:var(--raised); border:1px solid var(--line); border-radius:8px; font:inherit; min-height:44px; padding:10px 14px; max-width:100%; min-width:0; }
+button { cursor:pointer; font-weight:650; transition:background .15s, border-color .15s; }
+button:hover:not(:disabled) { background:#34434a; border-color:var(--gold); }
+button:disabled,select:disabled { opacity:.48; cursor:not-allowed; }
+button:focus-visible,select:focus-visible,a:focus-visible { outline:2px solid var(--gold); outline-offset:3px; }
+option { background:var(--panel); color:var(--ink); }
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important;}}
+.frame{border:1px solid var(--line);border-radius:18px;padding:clamp(18px,5vw,40px);width:min(100%,680px);background:var(--panel);box-shadow:0 24px 60px #0005;}
+h1,.byline{text-align:center;}
+.byline{margin:10px 0 24px;}.byline a{color:var(--gold);font-size:.84rem;}
+.controls{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 14px;align-items:center;margin-top:24px;}
+.controls label{color:var(--muted);font-size:.92rem;line-height:1.4;}
+.controls select{width:100%;margin:0;}
+.controls button{margin:12px 0 0;width:100%;}
+#start-button{background:var(--gold);color:#182127;border-color:var(--gold);}
+#start-button:hover:not(:disabled){background:#ecd3ac;color:#182127;}
+.status{margin-top:24px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;text-align:center;border:1px solid var(--line);background:#10171caa;border-radius:12px;padding:14px 5px;color:var(--muted);font-size:.8rem;}
+.status>span{display:flex;flex-direction:column;justify-content:center;min-width:0;gap:6px;line-height:1.35;}
+.status>span>span{display:block;color:var(--gold);font-size:clamp(1rem,3vw,1.45rem);font-variant-numeric:tabular-nums;font-weight:650;white-space:nowrap;}
+.status>span:last-child{display:block;}
+.status>span:last-child>span{margin:6px 0 0;display:inline-block;}
+.feedback{font-size:clamp(1.2rem,4vw,1.6rem);font-weight:650;min-height:3em;height:auto;margin:20px 0 0;text-align:center;}
+.feedback.correcto{color:var(--success);}.feedback.error{color:var(--danger);}
+#leaderboard-container{margin-top:20px;text-align:center;}
+#leaderboard-table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;}
+#leaderboard-table th,#leaderboard-table td{border-bottom:1px solid var(--line);padding:10px 7px;text-align:center;overflow-wrap:anywhere;}
+#leaderboard-table th{background:var(--raised);color:var(--gold);position:sticky;top:0;}
+#leaderboard-scroll{max-height:300px;overflow:auto;margin-top:10px;border:1px solid var(--line);border-radius:8px;}
+.current-player{background:#d8b98b25;color:#fae3bf;}
+@media(max-width:420px){.frame{padding:22px 12px;}.controls{gap:10px 8px;}.controls label{font-size:.84rem;}.controls button{padding:8px;font-size:.88rem;} }
+</style>
   <!-- Firebase SDK: App + Firestore (versión compat para web) -->
   <script src="https://www.gstatic.com/firebasejs/9.22.1/firebase-app-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/9.22.1/firebase-firestore-compat.js"></script>
